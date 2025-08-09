@@ -2,10 +2,11 @@
   <div class="p-8 space-y-8">
 
     <!-- 事件概览卡片 -->
-    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
-      <div class="flex items-start gap-6">
-        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
-          <svg class="w-8 h-8 text-white"
+    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl md:rounded-2xl p-4 md:p-8 border border-blue-100">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-4 md:gap-6">
+        <!-- 图标容器 -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0 mx-auto sm:mx-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white"
                fill="none"
                stroke="currentColor"
                viewBox="0 0 24 24">
@@ -16,19 +17,20 @@
           </svg>
         </div>
 
-        <div class="flex-1">
-          <h1 class="text-3xl font-bold text-gray-800 mb-3">{{ event.name }}</h1>
-          <p class="text-lg text-gray-600 leading-relaxed">{{ event.description }}</p>
+        <!-- 内容区域 -->
+        <div class="flex-1 text-center sm:text-left">
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-2 sm:mb-3">{{ event.name }}</h1>
+          <p class="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">{{ event.description }}</p>
 
           <!-- 事件标签 -->
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3 md:mt-4">
+            <span class="px-2 py-0.5 sm:px-3 sm:py-1 bg-blue-100 text-blue-700 rounded-full text-xs sm:text-sm font-medium">
               事件ID: {{ event.id }}
             </span>
-            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+            <span class="px-2 py-0.5 sm:px-3 sm:py-1 bg-purple-100 text-purple-700 rounded-full text-xs sm:text-sm font-medium">
               社会热点
             </span>
-            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+            <span class="px-2 py-0.5 sm:px-3 sm:py-1 bg-green-100 text-green-700 rounded-full text-xs sm:text-sm font-medium">
               正在跟踪
             </span>
           </div>

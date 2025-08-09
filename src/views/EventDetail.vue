@@ -2,9 +2,14 @@
   <div class="flex min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50 pt-20">
 
     <!-- 侧边导航栏 -->
-    <aside class="w-80 bg-white/80 backdrop-blur-sm border-r border-gray-200/50 shadow-lg">
+    <!-- <aside class="w-80 bg-white/80 backdrop-blur-sm border-r border-gray-200/50 shadow-lg"> -->
+    <aside class="transform transition-all duration-300 ease-in-out fixed md:relative z-20 w-80 bg-white/80 backdrop-blur-sm border-r border-gray-200/50 shadow-lg"
+           :class="{
+            'w-80 translate-x-0': sidebarOpen,
+            'w-0 -translate-x-full md:translate-x-0 md:w-80': !sidebarOpen
+          }">
       <!-- 返回按钮 -->
-      <div class="p-6 border-b border-gray-200/50">
+      <div class="p-6 border-b border-gray-200/50 hidden md:flex">
         <router-link to="/library"
                      class="flex items-center gap-3 text-gray-600 hover:text-blue-600 transition-colors duration-200 group">
           <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-200"
@@ -33,14 +38,14 @@
       </div>
 
       <!-- 导航菜单 -->
-      <nav class="p-6 space-y-2">
+      <nav class="p-6 space-y-2.5">
         <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
           分析模块
         </div>
 
         <button v-for="(page, index) in pages"
                 :key="index"
-                @click="changePage(page)"
+                @click="[changePage(page), sidebarOpen = false]"
                 :class="[
                   'w-full text-left px-4 py-3 rounded-xl transition-all duration-200 flex items-center gap-3 group',
                   currentPage === page
@@ -132,7 +137,35 @@
     </aside>
 
     <!-- 主内容区域 -->
-    <main class="flex-1 overflow-auto">
+    <main class="flex-1"
+          :class="sidebarOpen ? 'overflow-hidden' : 'overflow-auto'">
+      <button @click="sidebarOpen = !sidebarOpen"
+              class="md:hidden fixed top-1/2 -translate-y-1/2 left-0 z-30 flex items-center justify-center h-24 w-6 bg-white rounded-r-full shadow-lg transition-colors duration-300 hover:bg-gray-100">
+        <svg v-if="sidebarOpen"
+             xmlns="http://www.w3.org/2000/svg"
+             class="w-4 h-4 text-gray-700"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+          <!-- 向左箭头 -->
+          <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7" />
+        </svg>
+        <svg v-else
+             xmlns="http://www.w3.org/2000/svg"
+             class="w-4 h-4 text-gray-700"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+          <!-- 向右箭头 -->
+          <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
       <!-- 内容头部 -->
       <div class="bg-white/80 backdrop-blur-sm border-b border-gray-200/50 px-8 py-6">
         <div class="flex items-center justify-between">
@@ -192,7 +225,7 @@
 
 <script setup lang="ts">
 
-import { onBeforeMount, ref } from 'vue'
+import { onBeforeMount, onMounted, ref } from 'vue'
 import type { eventDetail } from '@/interfaces/event'
 import { useEventStore } from '@/stores/eventStore'
 import { useRoute } from 'vue-router'
@@ -223,6 +256,13 @@ const pageLabels = {
 const currentEvent = ref<eventDetail>()
 const currentPage = ref<keyof typeof pageMap>('eventInfo')
 const pages = Object.keys(pageMap) as (keyof typeof pageMap)[]
+
+const sidebarOpen = ref(false)
+
+// 桌面端自动展开
+onMounted(() => {
+  sidebarOpen.value = window.innerWidth >= 768
+})
 
 function changePage(toPage: keyof typeof pageMap) {
   currentPage.value = toPage
