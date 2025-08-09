@@ -149,8 +149,7 @@
 
           <!-- 操作按钮 -->
           <div class="flex gap-2">
-            <button
-                    class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2">
+            <button class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2">
               <svg class="w-4 h-4"
                    fill="none"
                    stroke="currentColor"
@@ -162,8 +161,7 @@
               </svg>
               分享
             </button>
-            <button
-                    class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2">
+            <button class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200 flex items-center gap-2">
               <svg class="w-4 h-4"
                    fill="none"
                    stroke="currentColor"

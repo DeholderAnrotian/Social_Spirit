@@ -43,15 +43,13 @@ const toggleMobileMenu = () => {
 
 <template>
   <!-- 固定导航栏 -->
-  <header
-          class="navbar fixed top-0 left-0 w-full bg-white/95 backdrop-blur-lg border-b border-gray-200/50 px-4 lg:px-8 py-3 z-50 shadow-sm">
+  <header class="navbar fixed top-0 left-0 w-full bg-white/95 backdrop-blur-lg border-b border-gray-200/50 px-4 lg:px-8 py-3 z-50 shadow-sm">
 
     <div class="container mx-auto flex items-center justify-between">
       <!-- Logo区域 -->
       <div class="flex items-center gap-3">
         <div class="avatar">
-          <div
-               class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
             <img alt="Logo"
                  src="./components/icons/mainIcon.png"
                  class="w-8 h-8 rounded-lg" />

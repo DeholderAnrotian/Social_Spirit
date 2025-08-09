@@ -8,8 +8,7 @@
     <!-- 卡片内容 -->
     <div class="p-6">
       <!-- 事件标题 -->
-      <h2
-          class="text-xl font-bold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors duration-200 truncate">
+      <h2 class="text-xl font-bold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors duration-200 truncate">
         {{ event.name }}
       </h2>
 

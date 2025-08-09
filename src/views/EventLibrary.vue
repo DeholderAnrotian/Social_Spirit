@@ -172,13 +172,6 @@
     </div>
   </div>
 
-  <!-- <input type="text"
-         v-model="searchQuery"
-         placeholder="测试输入..."
-         class="border p-2" />
-  <p>输入内容：{{ searchQuery }}</p>
- -->
-
 </template>
 
 <script setup lang="ts">

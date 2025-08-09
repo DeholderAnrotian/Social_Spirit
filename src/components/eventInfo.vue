@@ -4,8 +4,7 @@
     <!-- 事件概览卡片 -->
     <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
       <div class="flex items-start gap-6">
-        <div
-             class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center flex-shrink-0">
           <svg class="w-8 h-8 text-white"
                fill="none"
                stroke="currentColor"
