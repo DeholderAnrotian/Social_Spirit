@@ -1,0 +1,183 @@
+<!DOCTYPE html> <!-- 声明文档类型 -->
+<html lang="en"> <!-- 根元素 -->
+
+<head> <!-- 文档头部：非可视区域 -->
+  <meta charset="UTF-8" /> <!-- 字符编码 -->
+  <meta http-equiv="X-UA-Compatible"
+        content="IE=edge" /> <!-- IE兼容模式 -->
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" /> <!-- 响应式布局 -->
+
+  <title>网页标题</title> <!-- 网页标题 -->
+
+  <!-- SEO 相关 -->
+  <meta name="description"
+        content="网页描述内容" />
+  <meta name="keywords"
+        content="关键词1,关键词2" />
+  <meta name="author"
+        content="作者姓名" />
+
+  <!-- 社交媒体预览 -->
+  <meta property="og:title"
+        content="页面标题" />
+  <meta property="og:description"
+        content="页面描述" />
+  <meta property="og:image"
+        content="缩略图URL" />
+  <meta property="og:url"
+        content="页面URL" />
+
+  <!-- 网站图标 -->
+  <link rel="icon"
+        href="/favicon.ico"
+        type="image/x-icon" />
+
+  <!-- 样式文件 -->
+  <link rel="stylesheet"
+        href="styles.css" />
+
+  <!-- 字体与图标 -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body> <!-- 文档主体：可视内容 -->
+
+  <header>
+    <nav>
+      <!-- 导航栏 -->
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <!-- 内容区域 -->
+    </section>
+
+    <article>
+      <!-- 独立文章 -->
+    </article>
+
+    <aside>
+      <!-- 侧边栏内容 -->
+    </aside>
+  </main>
+
+  <footer>
+    <!-- 页脚信息 -->
+  </footer>
+
+  <!-- 脚本资源 -->
+  <script src="main.js"></script>
+</body>
+
+</html>
+
+<!-- <RouterLink to="/"
+                    :class="[
+                      'px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center gap-2',
+                      isActive('/')
+                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
+                        : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                    ]">
+          <svg class="w-6 h-6"
+               fill="none"
+               stroke="currentColor"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          主页
+        </RouterLink>
+
+        <RouterLink to="/library"
+                    :class="[
+                      'px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center gap-2',
+                      isActive('/library')
+                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg'
+                        : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                    ]">
+          <svg class="w-6 h-6"
+               fill="none"
+               stroke="currentColor"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          事件库
+        </RouterLink> -->
+
+<!-- 移动端菜单按钮 -->
+<!-- <button @click="toggleMobileMenu"
+              class="md:hidden p-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">
+        <svg class="w-6 h-6"
+             fill="none"
+             stroke="currentColor"
+             viewBox="0 0 24 24">
+          <path v-if="!mobileMenuOpen"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+          <path v-else
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button> -->
+
+<!-- 移动端导航菜单 -->
+<!-- <div v-if="mobileMenuOpen"
+         class="md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-lg border-b border-gray-200/50 shadow-lg">
+      <nav class="container mx-auto px-4 py-4 space-y-2">
+        <RouterLink to="/"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                      'block px-4 py-3 rounded-xl font-medium transition-all duration-200',
+                      isActive('/')
+                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
+                        : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                    ]">
+          <div class="flex items-center gap-3">
+            <svg class="w-6 h-6"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            主页
+          </div>
+        </RouterLink>
+
+        <RouterLink to="/library"
+                    @click="mobileMenuOpen = false"
+                    :class="[
+                      'block px-4 py-3 rounded-xl font-medium transition-all duration-200',
+                      isActive('/library')
+                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white'
+                        : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                    ]">
+          <div class="flex items-center gap-3">
+            <svg class="w-6 h-6"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            事件库
+          </div>
+        </RouterLink>
+      </nav>
+    </div> -->
