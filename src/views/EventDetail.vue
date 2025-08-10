@@ -253,7 +253,7 @@ const pageLabels = {
   hotspotAnalysis: '热点分析',
 }
 
-const currentEvent = ref<eventDetail>()
+const currentEvent = ref<eventDetail | null>()
 const currentPage = ref<keyof typeof pageMap>('eventInfo')
 const pages = Object.keys(pageMap) as (keyof typeof pageMap)[]
 
@@ -269,7 +269,6 @@ function changePage(toPage: keyof typeof pageMap) {
 }
 
 onBeforeMount(async () => {
-  await eventStore.fetchEvent(Number(route.params.id))
-  currentEvent.value = eventStore.currentEvents.find(event => event.id === Number(route.params.id))
+  currentEvent.value = await eventStore.fetchEvent(Number(route.params.id))
 })
 </script>

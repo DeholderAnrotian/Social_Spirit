@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, type Ref } from 'vue'
+import { reactive, ref, type Ref } from 'vue'
 import { type eventDetail, type eventOverview } from '../interfaces/event.ts'
 
 export const useEventStore = defineStore('event', () => {
@@ -23,21 +23,22 @@ export const useEventStore = defineStore('event', () => {
     return true
   }
 
-  const fetchEvent = async (id: number): Promise<boolean> => {
+  const fetchEvent = async (id: number): Promise<eventDetail | null> => {
     const eventToAdd = currentEvents.value.find(event => event.id === id);
     if (!eventToAdd) {
       try {
         const res = await fetch(`http://192.168.31.2:8000/api/event/${id}`)
         if (!res.ok) throw new Error(`HTTP error: ${res.status}`)
         const data = await res.json()
-        currentEvents.value = [...currentEvents.value, data[0] as eventDetail]
-        return true
+        const newEvent = reactive(data[0] as eventDetail) // 转换为响应式
+        currentEvents.value = [...currentEvents.value, newEvent]
+        return data[0] as eventDetail
       } catch (error) {
         console.error('Failed to fetch events:', error)
-        return false
+        return null
       }
     }
-    return true
+    return eventToAdd
   }
 
   const clearCurrentEvents = () => {
