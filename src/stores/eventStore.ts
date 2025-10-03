@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { reactive, ref, type Ref } from 'vue'
+import { reactive, ref} from 'vue'
 import { type eventDetail, type eventOverview } from '../interfaces/event.ts'
 
 export const useEventStore = defineStore('event', () => {
@@ -10,7 +10,7 @@ export const useEventStore = defineStore('event', () => {
   const fetchEvents = async (): Promise<boolean> => {
     if (events.value.length === 0) {
       try {
-        const res = await fetch('http://192.168.31.2:8000/api/library/')
+        const res = await fetch('http://localhost:8000/api/library/')
         if (!res.ok) throw new Error(`HTTP error: ${res.status}`)
         const data = await res.json()
         events.value = data as eventOverview[]
@@ -27,7 +27,7 @@ export const useEventStore = defineStore('event', () => {
     const eventToAdd = currentEvents.value.find(event => event.id === id);
     if (!eventToAdd) {
       try {
-        const res = await fetch(`http://192.168.31.2:8000/api/event/${id}`)
+        const res = await fetch(`http://localhost:8000/api/event/${id}`)
         if (!res.ok) throw new Error(`HTTP error: ${res.status}`)
         const data = await res.json()
         const newEvent = reactive(data[0] as eventDetail) // 转换为响应式
